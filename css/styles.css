@@ -479,7 +479,10 @@ img {
 .footer-container {
   display: flex;
   align-items: baseline;
-  gap: 120px;
+}
+
+.footer-brand {
+  margin-right: 120px;
 }
 
 .footer-logo {
@@ -499,7 +502,7 @@ img {
 }
 
 .footer-text {
-  /*font-weight: 400;*/
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: 0.02em;
@@ -508,6 +511,7 @@ img {
 }
 
 .footer-social-media {
+  margin-right: 80px;
 }
 
 .footer-social-title {
@@ -654,6 +658,15 @@ img {
   /*display: flex;
   align-items: center;
   justify-content: center;*/
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+}
+
+.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
 }
 
 .modal {
@@ -772,7 +785,6 @@ img {
   background-color: transparent;
   resize: none;
   padding: 8px 16px;
-  font-weight: 400;
   font-size: 12px;
   line-height: 1.17;
   letter-spacing: 0.04em;
@@ -784,4 +796,80 @@ img {
 .modal-text-area:focus,
 .modal-text-area:hover {
   border-color: #4d5ae5;
+}
+
+.modal-check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-check-label {
+  font-size: 12px;
+  line-height: 1.17;
+  letter-spacing: 0.04em;
+  color: #8e8f99;
+  display: flex;
+  align-items: center;
+}
+
+.modal-check-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(46, 47, 66, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.modal-check-icon {
+  fill: #f4f4fd;
+  display: none;
+}
+
+.modal-check:checked + .modal-check-label .modal-check-box {
+  background-color: #404bbf;
+  border-color: #404bbf;
+}
+
+.modal-check:checked + .modal-check-label .modal-check-icon {
+  display: block;
+}
+
+.policy {
+  line-height: 1.33;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  color: #4d5ae5;
+}
+
+.modal-submit-btn {
+  border-radius: 4px;
+  padding: 16px 32px;
+  width: 169px;
+  height: 56px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.15);
+  background-color: #4d5ae5;
+  cursor: pointer;
+  display: block;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: none;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #fff;
+  margin-top: 24px;
+  /*outline:none;*/
+}
+
+.modal-submit-btn:hover,
+.modal-submit-btn:focus {
+  background-color: #404bbf;
 }
