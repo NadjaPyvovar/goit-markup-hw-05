@@ -194,8 +194,8 @@ img {
   background-color: #4d5ae5;
   cursor: pointer;
   display: block;
-  align-items: center;
-  justify-content: center;
+  /*align-items: center;
+  justify-content: center;*/
   border-radius: 4px;
   padding: 16px 32px;
   margin: 0 auto;
@@ -556,6 +556,7 @@ img {
 .footer-subscribe {
   display: flex;
   flex-direction: column;
+  margin-left: auto;
 }
 
 .footer-subscribe-title {
@@ -607,10 +608,13 @@ img {
   font-size: 12px;
   line-height: 2;
   letter-spacing: 0.04em;
-  color: #fff;
   background-color: transparent;
   outline: none;
   transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subscribe-input::placeholder {
+  color: #fff;
 }
 
 .subscribe-input:hover,
@@ -659,9 +663,12 @@ img {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition:
+    opacity 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.is-open {
+.overlay.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -675,13 +682,18 @@ img {
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
     0 1px 3px 0 rgba(0, 0, 0, 0.12),
     0 2px 1px 0 rgba(0, 0, 0, 0.2);
-  background: #fcfcfc;
+  background-color: #fcfcfc;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   /*alternative: flex + margin:auto;*/
   padding: 72px 24px 24px 24px;
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.overlay:not(.is-open) .modal {
+  transform: translate(-50%, -50%) scale(1.5);
 }
 
 .modal-close-btn {
@@ -704,6 +716,7 @@ img {
 .modal-close-btn:hover,
 .modal-close-btn:focus {
   background-color: #404bbf;
+  border: none;
 }
 
 .close {
@@ -786,9 +799,12 @@ img {
   font-size: 12px;
   line-height: 1.17;
   letter-spacing: 0.04em;
-  color: rgba(46, 47, 66, 0.4);
   transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
   outline: transparent;
+}
+
+.modal-text-area::placeholder {
+  color: rgba(46, 47, 66, 0.4);
 }
 
 .modal-form-field:has(.modal-text-area) {
